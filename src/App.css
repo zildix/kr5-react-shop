@@ -355,3 +355,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+.status-message {
+  margin: 0;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.status-message--error {
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}

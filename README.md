@@ -146,3 +146,21 @@ npm run dev
 | `/order` | `OrderPage` | форма заявки |
 | `/cart` | `CartPage` | заготовка корзины |
 | `*` | `NotFoundPage` | страница 404 |
+
+## Практическая работа №23
+
+Тема: «React API-слой: загрузка товаров из products.json, состояния loading/error и подготовка к backend API».
+
+Выполнено:
+
+- товары перенесены в `public/products.json`;
+- создан API-слой `src/api/productsApi.js`: `requestJson()`, `getProducts()`, `getProductById()`;
+- `CatalogPage` и `ProductPage` загружают данные через API-слой в `useEffect`;
+- добавлены состояния `products`, `isLoading`, `error`, `reloadKey`;
+- выводятся состояния загрузки и ошибки, есть кнопка «Попробовать снова»;
+- запросы отменяются через `AbortController`, `AbortError` не показывается как ошибка;
+- обработан несуществующий товар (`/catalog/999`).
+
+## Источник данных
+
+Основной источник данных — `public/products.json`. Файл `src/data/products.js` удалён, чтобы не было двух источников данных. В будущем `PRODUCTS_URL` можно заменить на адрес backend API (`/api/products`), а `getProductById()` — на запрос `GET /api/products/:id`.
