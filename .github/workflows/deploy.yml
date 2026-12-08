@@ -1,0 +1,46 @@
+# Публикация проекта на GitHub Pages.
+# Settings → Pages → Source: GitHub Actions. После push в main сайт соберётся автоматически.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      # base = /<имя репозитория>/, т.к. сайт открывается по адресу user.github.io/kr5-react-shop/
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # SPA на GitHub Pages: любой неизвестный адрес отдаёт 404.html — копия index.html,
+      # поэтому прямой заход на /catalog/1 тоже откроет приложение, а React Router покажет страницу.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
