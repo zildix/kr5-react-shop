@@ -1,9 +1,19 @@
+/* Каркас приложения: шапка сверху, подвал прижат к низу экрана.
+   Остальные стили задаются через Material UI (тема + sx). */
 .app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-main {
-  width: min(100% - 32px, 1100px);
-  margin-inline: auto;
-  padding-block: 32px;
+  flex: 1 0 auto;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+@media (max-width: 600px) {
+  .app-main {
+    padding-top: 20px;
+  }
 }

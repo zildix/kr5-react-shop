@@ -1,12 +1,30 @@
-import { Box, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  FormControlLabel,
+  InputAdornment,
+  InputLabel,
+  MenuItem,
+  Select,
+  Switch,
+  TextField
+} from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
+import { ALL_CATEGORIES, CATEGORIES } from '../data/categories';
+import { SORT_OPTIONS } from '../utils/productUtils';
 
+// Элементы управления каталогом. Компонент НЕ хранит состояние:
+// значения и обработчики приходят через props от CatalogPage (подъём состояния).
+// Все поля controlled: value берётся из состояния, onChange его обновляет.
 function CatalogControls({
   searchQuery,
   selectedCategory,
   sortType,
+  onlyAvailable,
   onSearchChange,
   onCategoryChange,
-  onSortChange
+  onSortChange,
+  onOnlyAvailableChange
 }) {
   return (
     <Box
@@ -14,9 +32,14 @@ function CatalogControls({
       aria-label="Управление каталогом"
       sx={{
         display: 'grid',
-        gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '2fr 1fr 1fr auto' },
         gap: 2,
-        mb: 3
+        alignItems: 'center',
+        p: 2,
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 2,
+        bgcolor: 'background.paper'
       }}
     >
       <TextField
@@ -25,8 +48,18 @@ function CatalogControls({
         type="search"
         value={searchQuery}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Введите название товара"
+        placeholder="Например, PlayStation"
         fullWidth
+        sx={{ gridColumn: { sm: '1 / -1', md: 'auto' } }}
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            )
+          }
+        }}
       />
 
       <FormControl fullWidth>
@@ -38,11 +71,12 @@ function CatalogControls({
           label="Категория"
           onChange={(event) => onCategoryChange(event.target.value)}
         >
-          <MenuItem value="all">Все категории</MenuItem>
-          <MenuItem value="consoles">Консоли</MenuItem>
-          <MenuItem value="audio">Аудио</MenuItem>
-          <MenuItem value="monitors">Мониторы</MenuItem>
-          <MenuItem value="accessories">Аксессуары</MenuItem>
+          <MenuItem value={ALL_CATEGORIES}>Все категории</MenuItem>
+          {CATEGORIES.map((category) => (
+            <MenuItem key={category.value} value={category.value}>
+              {category.label}
+            </MenuItem>
+          ))}
         </Select>
       </FormControl>
 
@@ -55,12 +89,24 @@ function CatalogControls({
           label="Сортировка"
           onChange={(event) => onSortChange(event.target.value)}
         >
-          <MenuItem value="default">По умолчанию</MenuItem>
-          <MenuItem value="price-asc">Сначала дешевле</MenuItem>
-          <MenuItem value="price-desc">Сначала дороже</MenuItem>
-          <MenuItem value="title-asc">По названию А-Я</MenuItem>
+          {SORT_OPTIONS.map((option) => (
+            <MenuItem key={option.value} value={option.value}>
+              {option.label}
+            </MenuItem>
+          ))}
         </Select>
       </FormControl>
+
+      <FormControlLabel
+        control={
+          <Switch
+            checked={onlyAvailable}
+            onChange={(event) => onOnlyAvailableChange(event.target.checked)}
+          />
+        }
+        label="Только в наличии"
+        sx={{ m: 0, whiteSpace: 'nowrap' }}
+      />
     </Box>
   );
 }
