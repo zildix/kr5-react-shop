@@ -1,19 +1,22 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
 import './index.css';
 import App from './App.jsx';
-import { muiTheme } from './theme/muiTheme';
+import AppProviders from './context/AppProviders.jsx';
 
+// basename нужен, если сайт открыт не из корня домена (GitHub Pages: /kr5-react-shop/)
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
+// Точка входа: createRoot подключает React к <div id="root"> из index.html.
+// BrowserRouter включает маршрутизацию, AppProviders — тему MUI (ThemeProvider +
+// CssBaseline), корзину, избранное и уведомления.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <ThemeProvider theme={muiTheme}>
-        <CssBaseline />
+    <BrowserRouter basename={basename}>
+      <AppProviders>
         <App />
-      </ThemeProvider>
+      </AppProviders>
     </BrowserRouter>
   </StrictMode>
 );

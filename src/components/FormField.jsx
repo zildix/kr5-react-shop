@@ -1,14 +1,23 @@
 import { TextField } from '@mui/material';
 
+// Переиспользуемое поле формы (ПР №21, переведено на MUI в ПР №24).
+// TextField сам связывает label с полем, а ошибку показывает через error + helperText.
+// helperText={error || hint || ' '} оставляет место под подсказку,
+// чтобы форма не «прыгала» по высоте при появлении ошибки.
 function FormField({
   label,
   name,
   type = 'text',
   value,
   error,
+  hint = '',
   onChange,
+  onBlur,
   placeholder = '',
-  as = 'input'
+  as = 'input',
+  required = false,
+  autoComplete,
+  maxLength
 }) {
   const fieldId = `order-${name}`;
 
@@ -20,12 +29,16 @@ function FormField({
       type={type}
       value={value}
       onChange={onChange}
+      onBlur={onBlur}
       placeholder={placeholder}
       error={Boolean(error)}
-      helperText={error || ' '}
+      helperText={error || hint || ' '}
+      required={required}
+      autoComplete={autoComplete}
       fullWidth
       multiline={as === 'textarea'}
-      rows={as === 'textarea' ? 4 : undefined}
+      minRows={as === 'textarea' ? 4 : undefined}
+      slotProps={{ htmlInput: { maxLength } }}
     />
   );
 }

@@ -1,3 +1,4 @@
+/* Базовые стили. Основную нормализацию делает CssBaseline из Material UI. */
 *,
 *::before,
 *::after {
@@ -6,6 +7,33 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background-color: rgba(127, 127, 127, 0.15);
+  font-size: 0.95em;
+}
+
+/* Видимый фокус для навигации с клавиатуры */
+:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

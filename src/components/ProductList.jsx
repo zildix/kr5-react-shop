@@ -1,28 +1,31 @@
-import { Alert, Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import ProductCard from './ProductCard';
+import { useCart } from '../hooks/useShop';
 
+// Список товаров. Получает уже подготовленный массив (после поиска/фильтра/сортировки)
+// и выводит его через map(). key={product.id} помогает React понять,
+// какая карточка изменилась, добавилась или удалилась.
+// Пустое состояние выводит родитель (CatalogPage), потому что только он знает
+// условия поиска и умеет их сбросить.
 function ProductList({ products, onAddToCart }) {
-  if (products.length === 0) {
-    return <Alert severity="info">По выбранным условиям товары не найдены.</Alert>;
-  }
+  const { getQuantity } = useCart();
 
   return (
-    <Box component="section" aria-labelledby="products-title">
-      <Typography id="products-title" variant="h5" component="h2" gutterBottom>
-        Каталог товаров
-      </Typography>
-
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: 3
-        }}
-      >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
-        ))}
-      </Box>
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+        gap: 3
+      }}
+    >
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          onAddToCart={onAddToCart}
+          quantityInCart={getQuantity(product.id)}
+        />
+      ))}
     </Box>
   );
 }

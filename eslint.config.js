@@ -29,5 +29,9 @@ export default [
         { allowConstantExport: true }
       ]
     }
+  },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: { globals: globals.node }
   }
 ];
