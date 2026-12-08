@@ -164,3 +164,29 @@ npm run dev
 ## Источник данных
 
 Основной источник данных — `public/products.json`. Файл `src/data/products.js` удалён, чтобы не было двух источников данных. В будущем `PRODUCTS_URL` можно заменить на адрес backend API (`/api/products`), а `getProductById()` — на запрос `GET /api/products/:id`.
+
+## Практическая работа №24
+
+Тема: «React forms + Material UI: улучшение интерфейса, доступные формы, сообщения об ошибках и единый визуальный стиль приложения».
+
+Выполнено:
+
+- установлен Material UI (`@mui/material`), зависимости `@emotion/react`, `@emotion/styled`, иконки `@mui/icons-material`;
+- создана тема `src/theme/muiTheme.js`;
+- приложение обёрнуто в `ThemeProvider`, подключён `CssBaseline`;
+- обновлены `Header`, `ProductCard`, `ProductList`, `CatalogControls`;
+- обновлена форма заявки: `TextField`, ошибки через `error` и `helperText`, сообщения через `Alert`;
+- состояния загрузки и ошибки — `CircularProgress` и `Alert`;
+- обновлены страницы `HomePage`, `ProductPage`, `CartPage`, `NotFoundPage`;
+- React Router и API-слой сохранены;
+- из `App.css` удалены стили, которые заменил Material UI.
+
+## Использованные компоненты Material UI
+
+`AppBar`, `Toolbar`, `Box`, `Stack`, `Card`, `CardContent`, `CardActions`, `CardMedia`, `Typography`, `Button`, `Chip`, `TextField`, `FormControl`, `InputLabel`, `Select`, `MenuItem`, `Alert`, `CircularProgress`, `Paper`, `Badge`.
+
+## Примечание
+
+Material UI используется как слой интерфейсных компонентов. Логика приложения остаётся в React-компонентах, API-слое, утилитах и состоянии.
+
+Активный пункт меню выделяется через класс `active`, который ставит `NavLink` (в примере методички в `variant` передавалась функция, а MUI ожидает строку — это давало предупреждение в консоли). Тип сообщения формы хранится вместе с текстом (`{ severity, text }`), чтобы успешное сообщение не становилось `warning` после очистки формы.
